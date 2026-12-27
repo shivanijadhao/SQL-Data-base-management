@@ -1,0 +1,69 @@
+-- Create Department Table
+CREATE TABLE Department (
+    Dept_ID INT PRIMARY KEY,
+    Dept_Name VARCHAR(50)
+);
+
+-- Create Employees Table
+CREATE TABLE Employees (
+    Emp_ID INT PRIMARY KEY,
+    Emp_Name VARCHAR(50),
+    Dept_ID INT,
+    FOREIGN KEY (Dept_ID) REFERENCES Department(Dept_ID)
+);
+
+-- Create Salary Table
+CREATE TABLE Salary (
+    Salary_ID INT PRIMARY KEY,
+    Emp_ID INT,
+    Amount INT,
+    FOREIGN KEY (Emp_ID) REFERENCES Employees(Emp_ID)
+);
+
+-- Insert Department Data
+INSERT INTO Department VALUES
+(1, 'IT'),
+(2, 'HR'),
+(3, 'Finance'),
+(4, 'Marketing');
+
+-- Insert Employees Data
+INSERT INTO Employees VALUES
+(101, 'Shivani', 1),
+(102, 'Priya', 2),
+(103, 'Rahul', 3);
+
+-- Insert Salary Data
+INSERT INTO Salary VALUES
+(1, 101, 30000),
+(2, 102, 35000),
+(3, 103, 40000);
+
+-- Display All Tables
+SELECT * FROM Department;
+SELECT * FROM Employees;
+SELECT * FROM Salary;
+
+-- INNER JOIN
+SELECT Employees.Emp_Name,
+       Department.Dept_Name,
+       Salary.Amount
+FROM Employees
+INNER JOIN Department
+ON Employees.Dept_ID = Department.Dept_ID
+INNER JOIN Salary
+ON Employees.Emp_ID = Salary.Emp_ID;
+
+-- LEFT JOIN
+SELECT Department.Dept_Name,
+       Employees.Emp_Name
+FROM Department
+LEFT JOIN Employees
+ON Department.Dept_ID = Employees.Dept_ID;
+
+-- RIGHT JOIN
+SELECT Employees.Emp_Name,
+       Department.Dept_Name
+FROM Employees
+RIGHT JOIN Department
+ON Employees.Dept_ID = Department.Dept_ID;

@@ -1,0 +1,77 @@
+-- Create Student Table
+CREATE TABLE Student (
+    Student_ID INT PRIMARY KEY,
+    Student_Name VARCHAR(50),
+    Phone_No VARCHAR(15),
+    City VARCHAR(50),
+    Marks INT
+);
+
+-- Insert Data
+INSERT INTO Student
+(Student_ID, Student_Name, Phone_No, City, Marks)
+VALUES
+(1, 'Shivani', '9876543210', 'Nashik', 85),
+(2, 'Amit', '9876543211', 'Pune', 90),
+(3, 'Priya', '9876543212', 'Mumbai', 78),
+(4, 'Rahul', '9876543213', 'Nashik', 88),
+(5, 'Sneha', '9876543214', 'Pune', 92);
+
+-- Display All Records
+SELECT * FROM Student;
+
+-- Display Two Columns
+SELECT Student_Name, Marks FROM Student;
+
+-- Alphabetical Order
+SELECT * FROM Student
+ORDER BY Student_Name ASC;
+
+-- Descending Order
+SELECT * FROM Student
+ORDER BY Marks DESC;
+
+-- Average Marks
+SELECT AVG(Marks) AS Average_Marks FROM Student;
+
+-- Maximum Marks
+SELECT MAX(Marks) FROM Student;
+
+-- Minimum Marks
+SELECT MIN(Marks) FROM Student;
+
+-- Total Marks
+SELECT SUM(Marks) FROM Student;
+
+
+
+-- WHERE Condition
+SELECT * FROM Student WHERE Marks > 80;
+
+-- GROUP BY
+SELECT City, AVG(Marks)
+FROM Student
+GROUP BY City;
+
+-- Create Course Table
+CREATE TABLE Course (
+    Student_ID INT PRIMARY KEY,
+    Course_Name VARCHAR(50)
+);
+
+-- Insert Course Data
+INSERT INTO Course (Student_ID, Course_Name)
+VALUES
+(1, 'AI'),
+(2, 'Python'),
+(3, 'SQL'),
+(4, 'Java'),
+(5, 'Data Science');
+
+-- INNER JOIN
+SELECT Student.Student_Name,
+       Student.Marks,
+       Course.Course_Name
+FROM Student
+INNER JOIN Course
+ON Student.Student_ID = Course.Student_ID;
